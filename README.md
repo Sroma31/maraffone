@@ -1,22 +1,20 @@
 # Maraffone online
 
 Gioco del Maraffone (beccacino romagnolo) multigiocatore nel browser.
+Sito statico: funziona su GitHub Pages, senza server.
 
-## Avvio
+**Gioca:** https://sroma31.github.io/maraffone/
 
-```bash
-npm install
-npm start
-```
+## Come funziona
 
-Apri http://localhost:3000, crea un tavolo e manda il link (`/r/CODICE`) agli amici.
-I posti vuoti si riempiono con dei bot.
+Chi crea il tavolo lo ospita nel proprio browser: la partita, il mazzo e i bot girano lì.
+Gli altri giocatori si collegano direttamente a lui con WebRTC (libreria [PeerJS](https://peerjs.com),
+che usa il servizio pubblico gratuito di PeerJS per mettere in contatto i browser).
 
-## Pubblicarlo su Internet
-
-È una normale app Node.js con WebSocket (porta dalla variabile `PORT`): funziona così com'è
-su Render, Railway, Fly.io o qualsiasi VPS. Su Render: "New Web Service" → build `npm install`,
-start `npm start`.
+- Crea un tavolo e manda il link (`…/maraffone/#CODICE`) agli amici, anche se sono su reti diverse.
+- I posti vuoti si riempiono con dei bot.
+- **Chi ospita deve tenere la pagina aperta.** Se la ricarica, il tavolo si riapre da solo con la partita salvata.
+- Chi gioca e ricarica la pagina rientra automaticamente al suo posto.
 
 ## Regole implementate
 - 4 giocatori in coppie, 40 carte, ordine 3-2-A-R-C-F-7-6-5-4
@@ -26,9 +24,19 @@ start `npm start`.
 - Maraffa (A-2-3 di briscola a chi sceglie): +3, disattivabile
 - Segnali busso / striscio / volo per chi apre la presa
 - Partita a 21/31/41/51 punti
-- Riconnessione automatica, sostituzione con bot di chi si disconnette, chat, spettatori
+- Chat, spettatori, sostituzione con bot di chi si disconnette
+
+## Provarlo in locale
+
+Basta un qualsiasi server di file statici nella cartella del progetto, per esempio:
+
+```bash
+python3 -m http.server 8080
+```
 
 ## File
-- `game.js` – regole e bot
-- `server.js` – server HTTP + WebSocket, stanze
-- `public/` – interfaccia
+- `index.html`, `style.css` – interfaccia
+- `js/game.js` – regole e bot
+- `js/host.js` – gestione del tavolo nel browser di chi ospita
+- `js/client.js` – interfaccia e collegamento peer-to-peer
+- `js/peerjs.min.js` – PeerJS 1.5.5 (licenza MIT, `js/peerjs.LICENSE`)

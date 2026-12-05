@@ -262,3 +262,6 @@ input:focus, select:focus { border-color: var(--gold); }
   .trick .slot.s-bottom, .trick .slot.s-top { left: 64px; }
   .tname { max-width: 70px; }
 }
+
+.lobby-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.topright { display: flex; align-items: center; gap: 14px; }

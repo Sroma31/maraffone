@@ -1,4 +1,5 @@
 // Logica del Maraffone (Beccacino) - regole romagnole
+(function () {
 'use strict';
 
 const SUITS = ['denari', 'coppe', 'spade', 'bastoni'];
@@ -172,6 +173,9 @@ class Game {
     this.startHand();
   }
 
+  toJSON() { return Object.assign({}, this); }
+  static fromJSON(d) { return Object.assign(Object.create(Game.prototype), d); }
+
   // Vista personalizzata per un posto (null = spettatore)
   view(seat) {
     return {
@@ -274,4 +278,7 @@ function botPlay(game, seat) {
   return { card: cheap(legal) };
 }
 
-module.exports = { Game, SUITS, SUIT_NAMES, SIGNALS, STRENGTH, THIRDS, botChooseTrump, botPlay, legalCards, trickWinnerIndex, hasMaraffa };
+const API = { Game, SUITS, SUIT_NAMES, SIGNALS, STRENGTH, THIRDS, botChooseTrump, botPlay, legalCards, trickWinnerIndex, hasMaraffa };
+if (typeof module !== 'undefined' && module.exports) module.exports = API;
+else window.Maraffone = API;
+})();

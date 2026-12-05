@@ -6,7 +6,7 @@
 <title>Maraffone online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="toast"></div>
@@ -52,7 +52,10 @@
         <div class="label">Codice tavolo</div>
         <div id="lobbyCode" class="code"></div>
       </div>
-      <button id="copyLink" class="btn">Copia link d'invito</button>
+      <div class="lobby-actions">
+        <button id="copyLink" class="btn">Copia link d'invito</button>
+        <button class="btn small leaveBtn">Esci</button>
+      </div>
     </div>
     <p class="hint">Manda il link agli amici. I posti vuoti si possono riempire con dei bot.</p>
     <div class="seats" id="seats"></div>
@@ -64,6 +67,7 @@
     </div>
     <div id="spectators" class="hint"></div>
     <button id="startBtn" class="btn primary big">Inizia la partita</button>
+    <p id="hostHint" class="hint hidden">Il tavolo è ospitato nel tuo browser: tieni aperta questa pagina finché giocate.</p>
     <p id="waitHost" class="hint hidden">In attesa che l'organizzatore avvii la partita…</p>
   </div>
 </section>
@@ -77,7 +81,10 @@
       <div class="target">a <span id="targetLbl">41</span></div>
       <div class="team t1"><span class="tname" id="t1name">Loro</span><b id="s1">0</b></div>
     </div>
+    <div class="topright">
     <div class="trumpbox" id="trumpBox"><span class="label">Briscola</span><span id="trumpIcon" class="trump-icon">—</span></div>
+    <button class="btn small leaveBtn" title="Esci dal tavolo">Esci</button>
+    </div>
   </header>
 
   <main class="table-wrap">
@@ -131,6 +138,9 @@
   </div>
 </section>
 
-<script src="/client.js"></script>
+<script src="js/peerjs.min.js"></script>
+<script src="js/game.js"></script>
+<script src="js/host.js"></script>
+<script src="js/client.js"></script>
 </body>
 </html>
