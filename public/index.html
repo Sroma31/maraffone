@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maraffone online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- HOME -->
+<section id="home" class="screen">
+  <div class="home-card">
+    <div class="logo">
+      <div class="logo-cards"><span class="mini c1"></span><span class="mini c2"></span><span class="mini c3"></span></div>
+      <h1>Maraffone</h1>
+      <p class="sub">Il beccacino romagnolo, online con gli amici</p>
+    </div>
+    <label class="field">Il tuo nome
+      <input id="nameInput" maxlength="20" placeholder="Es. Romano">
+    </label>
+    <button id="createBtn" class="btn primary big">Crea un tavolo</button>
+    <div class="or"><span>oppure entra con un codice</span></div>
+    <div class="join-row">
+      <input id="codeInput" maxlength="4" placeholder="CODICE">
+      <button id="joinBtn" class="btn">Entra</button>
+    </div>
+    <details class="rules">
+      <summary>Regole in breve</summary>
+      <ul>
+        <li>4 giocatori in 2 coppie (chi siede di fronte è il compagno), mazzo da 40 carte, 10 carte a testa.</li>
+        <li>Ordine di presa: <b>3, 2, Asso, Re, Cavallo, Fante, 7, 6, 5, 4</b>.</li>
+        <li>Nella prima mano chi ha il <b>4 di Denari</b> sceglie la briscola e gioca per primo; poi si gira in senso orario.</li>
+        <li>Obbligo di rispondere al seme; se non lo hai puoi giocare qualsiasi carta (anche briscola).</li>
+        <li>Punti: Asso = 1, Due/Tre/Figure = ⅓, l'ultima presa vale 1. Totale 11 punti per mano.</li>
+        <li><b>Maraffa</b>: chi sceglie la briscola e ha Asso, 2 e 3 di quel seme prende 3 punti bonus.</li>
+        <li>Chi apre la presa può fare un segnale al compagno: <i>busso</i>, <i>striscio</i> o <i>volo</i>.</li>
+        <li>Vince la prima coppia che arriva al punteggio stabilito (41 di default).</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section id="lobby" class="screen hidden">
+  <div class="lobby-card">
+    <div class="lobby-head">
+      <div>
+        <div class="label">Codice tavolo</div>
+        <div id="lobbyCode" class="code"></div>
+      </div>
+      <button id="copyLink" class="btn">Copia link d'invito</button>
+    </div>
+    <p class="hint">Manda il link agli amici. I posti vuoti si possono riempire con dei bot.</p>
+    <div class="seats" id="seats"></div>
+    <div class="settings" id="settings">
+      <label>Si gioca ai
+        <select id="targetSel"><option>21</option><option>31</option><option selected>41</option><option>51</option></select> punti
+      </label>
+      <label class="check"><input type="checkbox" id="maraffaChk" checked> Maraffa (+3)</label>
+    </div>
+    <div id="spectators" class="hint"></div>
+    <button id="startBtn" class="btn primary big">Inizia la partita</button>
+    <p id="waitHost" class="hint hidden">In attesa che l'organizzatore avvii la partita…</p>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen hidden">
+  <header class="topbar">
+    <div class="brand">Maraffone <span id="gameCode" class="pill"></span></div>
+    <div class="score">
+      <div class="team t0"><span class="tname" id="t0name">Noi</span><b id="s0">0</b></div>
+      <div class="target">a <span id="targetLbl">41</span></div>
+      <div class="team t1"><span class="tname" id="t1name">Loro</span><b id="s1">0</b></div>
+    </div>
+    <div class="trumpbox" id="trumpBox"><span class="label">Briscola</span><span id="trumpIcon" class="trump-icon">—</span></div>
+  </header>
+
+  <main class="table-wrap">
+    <div class="table">
+      <div class="player pos-top" id="p-top"></div>
+      <div class="player pos-left" id="p-left"></div>
+      <div class="player pos-right" id="p-right"></div>
+      <div class="center">
+        <div class="trick" id="trick"></div>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="me">
+        <div class="signals hidden" id="signals">
+          <span>Segnale:</span>
+          <button data-sig="busso">Busso</button>
+          <button data-sig="striscio">Striscio</button>
+          <button data-sig="volo">Volo</button>
+        </div>
+        <div class="hand" id="hand"></div>
+        <div class="player pos-bottom" id="p-bottom"></div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <h3>Mano <span id="handNo"></span></h3>
+        <div id="handInfo" class="handinfo"></div>
+      </div>
+      <div class="panel">
+        <h3>Ultima presa</h3>
+        <div id="lastTrick" class="lasttrick"></div>
+      </div>
+      <div class="panel chat">
+        <h3>Chat</h3>
+        <div id="chatLog" class="chatlog"></div>
+        <form id="chatForm"><input id="chatInput" maxlength="200" placeholder="Scrivi…" autocomplete="off"></form>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal hidden" id="trumpModal">
+    <div class="modal-card">
+      <h2>Scegli la briscola</h2>
+      <p class="hint">Guarda le tue carte e scegli il seme di briscola.</p>
+      <div class="suit-choices" id="suitChoices"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="resultModal">
+    <div class="modal-card" id="resultCard"></div>
+  </div>
+</section>
+
+<script src="/client.js"></script>
+</body>
+</html>
